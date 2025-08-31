@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museum Homepage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#artifacts">Artifacts</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <h1>Liberation War Museum</h1>
+    <p>Explore history</p>
+    
+  </div>
+</section>
+<!--
+<section class="hero">
+  <div>
+    <h1>Liberation war museum</h1>
+    <p>Explore history of liberation war of Bangladesh.</p>
+    <button onclick="document.getElementById('artifacts').scrollIntoView({behavior:'smooth'})">View Artifacts</button>
+    <button onclick="document.getElementById('tickets').scrollIntoView({behavior:'smooth'})">Book ticket</button>
+    <button onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">Upcoming Events</button>
+  </div>
+</section> -->
+
+
+
+<!-- Artifacts Section -->
+<section id="artifacts">
+  <h2>Artifacts Collection</h2>
+
+  <!-- Documents Carousel -->
+  <div class="carousel-container">
+    <h3>Documents</h3>
+    <div class="carousel" id="documents-carousel">
+      <button class="arrow left" onclick="prevSlide('documents')">&#10094;</button>
+      <div class="carousel-track" id="documents-track">
+        <img src="Mass_uprising_1969_Daily_Azad.jpg" alt="Document 1" onclick="showArtifactInfo('Document 1','Sample description for Document 1')">
+        <img src="artifact2.jpg" alt="Document 2" onclick="showArtifactInfo('Document 2','Sample description for Document 2')">
+        <img src="artifact3.jpg" alt="Document 3" onclick="showArtifactInfo('Document 3','Sample description for Document 3')">
+      </div>
+      <button class="arrow right" onclick="nextSlide('documents')">&#10095;</button>
+    </div>
+  </div>
+
+  <!-- Photo Archive Carousel -->
+  <div class="carousel-container">
+    <h3>Photo Archive</h3>
+    <div class="carousel" id="photos-carousel">
+      <button class="arrow left" onclick="prevSlide('photos')">&#10094;</button>
+      <div class="carousel-track" id="photos-track">
+        <img src="218446.jpg" alt="Photo 1" onclick="showArtifactInfo('Liberation war photo', 'Description of photo')">
+        <img src="photo2.jpg" alt="Photo 2" onclick="showArtifactInfo('Photo 2','Sample description for Photo 2')">
+        <img src="photo3.jpg" alt="Photo 3" onclick="showArtifactInfo('Photo 3','Sample description for Photo 3')">
+      </div>
+      <button class="arrow right" onclick="nextSlide('photos')">&#10095;</button>
+    </div>
+  </div>
+<h3>Video Archive</h3>
+<div class="carousel" id="video-carousel">
+  <button class="arrow left" onclick="prevSlide('video')">&#10094;</button>
+  <div class="carousel-track" id="video-track">
+    <video width="300" height="200" controls>
+      <source src="video1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <video width="300" height="200" controls>
+      <source src="video2.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <video width="300" height="200" controls>
+      <source src="video3.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <button class="arrow right" onclick="nextSlide('video')">&#10095;</button>
+</div>
+
+  <!-- Audio Archive Carousel -->
+  
+   
+    <h3>Audio Archive</h3>
+<div class="carousel" id="audio-carousel">
+  <button class="arrow left" onclick="prevSlide('audio')">&#10094;</button>
+  <div class="carousel-track" id="audio-track">
+    <div class="audio-item">
+      <p>Audio 1: Sample Description</p>
+      <audio controls>
+        <source src="audio1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <div class="audio-item">
+      <p>Audio 2: Sample Description</p>
+      <audio controls>
+        <source src="audio2.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="audio-item">
+      <p>Audio 3: Sample Description</p>
+      <audio controls>
+        <source src="audio3.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+  <button class="arrow right" onclick="nextSlide('audio')">&#10095;</button>
+</div>
+
+
+<!-- Info Card Modal -->
+<div id="infoModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeInfo()">&times;</span>
+    <img id="modalImg" src="" alt="Artifact" style="width:100%; border-radius:10px; margin-bottom:10px;">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<section id="tickets" aria-labelledby="tickets-title">
+  <div class="container">
+    <h3 id="tickets-title">Book Tickets</h3>
+    <p class="note" style="margin-top:10px">Free entry for children under 5. Student discount applied at checkout.</p>
+
+    <form id="ticketForm" class="ticket-form">
+      <label for="visitorName">Name:</label>
+      <input type="text" id="visitorName" name="visitorName" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="date">Visit Date:</label>
+      <input type="date" id="date" name="date" required>
+
+      
+       <label for="type">Ticket Type:</label>
+      <select id="type" name="type">
+        <option value="adult">Adult</option>
+        <option value="student">Student</option>
+        <option value="child">Child (5–12)</option>
+      </select>
+
+      
+
+      <button type="submit" class="btn">Book Now</button>
+    </form>
+  </div>
+</section>
+
+</div>
+
+
+
+
+
+<!-- Events -->
+<section id="events" aria-labelledby="events-title">
+<div class="container">
+<h3 id="events-title">Upcoming Events</h3>
+<p class="sub">Talks, workshops, and evening tours.</p>
+<div class="events" id="eventGrid" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Museum. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
